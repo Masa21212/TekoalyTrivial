@@ -1,0 +1,22 @@
+body {
+    margin: 0,3rem;
+}
+.game-header {
+    text-align: center;
+    background-color: rgb(210, 215, 133);
+    border-radius: 1rem;
+    padding: 1rem;
+    
+}
+
+h1 {
+    color: #0bad39;
+    font-size: 2rem;
+    font-family: permanent marker;
+
+}
+
+p {
+    color: green;
+    font-family: caveat;
+}
