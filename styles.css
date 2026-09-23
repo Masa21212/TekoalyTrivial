@@ -10,13 +10,35 @@ body {
 }
 
 h1 {
-    color: #0bad39;
+    color: green;
     font-size: 2rem;
     font-family: permanent marker;
 
 }
 
 p {
+    color: rgb(19, 163, 19);
+    font-family: permanent marker;
+}
+
+.status-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    font-family: permanent marker;
     color: green;
-    font-family: caveat;
+}
+
+img {
+    width: 15rem;
+    height: 15rem;
+}
+
+.player-card,
+.turn-panel {
+    background-color: rgb(182, 215, 133);
+    border-radius: 1rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 2px solid white;
+    margin: 1px;
 }
