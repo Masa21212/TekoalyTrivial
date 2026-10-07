@@ -1,5 +1,6 @@
 body {
     margin: 0,3rem;
+    text-align: center;
 }
 .game-header {
     text-align: center;
@@ -42,3 +43,52 @@ img {
     border: 2px solid white;
     margin: 1px;
 }
+
+button {
+    background-color: rgb(182, 215, 133);
+    color: green;
+    font-size: 0.8rem;
+    font-family: permanent marker;
+    border-radius: 1rem;
+    border: 2px solid whitesmoke;
+    padding: 0.5rem;
+    
+}
+
+.dice {
+    background-color: rgb(182, 215, 133);
+    display: grid;
+    width: 5rem;
+    height: 5rem;
+    place-items: center;
+    border-radius: 1rem;
+    border: 2px solid whitesmoke;
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0.6rem auto;
+
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(4, 70px);
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background-color: whitesmoke;
+    border-radius: 1rem;
+}
+
+.square {
+    position: relative;
+    display: grid;
+
+    background-color: green;
+}
+
+[data-category="maantieto"] {background-color: chocolate;}
+[data-category="yleistieto"] {background-color: cornflowerblue;}
+[data-category="historia"] {background-color: brown;}
+[data-category="taide ja kulttuuri"] {background-color: blueviolet;}
+[data-category="tiede"] {background-color: cadetblue;}
+[data-category="urheilu"] {background-color: blue;}
