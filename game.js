@@ -10,6 +10,11 @@ const categories = [
 const BOARD_SIZE = 18;
 const boardElement = document.querySelector("#board");
 
+const rollButton = document.querySelector("#roll-button");
+const diceElement = document.querySelector("#dice");
+
+rollButton.addEventListener("click", rollDice);
+
 createaBoard();
 function createaBoard() {
     boardElement.innerHTML = "";
@@ -26,6 +31,8 @@ function createaBoard() {
         square.style.gridColumn = coordinate.column;
         square.style.gridRow = coordinate.row;
 
+        square.dataset.category = category.id;
+        square.textContent = category.name;
         boardElement.append(square);
     }
 
@@ -55,4 +62,8 @@ function createBoardCoordinates() {
         coordinates.push({ row, column: 1});
     }
     return coordinates;
+}
+
+function rollDice() {
+    console.log("Noppaa heitetty")
 }
