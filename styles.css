@@ -1,6 +1,7 @@
 body {
     margin: 0,3rem;
     text-align: center;
+    user-select: none;
 }
 .game-header {
     text-align: center;
@@ -56,7 +57,7 @@ button {
 }
 
 .dice {
-    background-color: rgb(182, 215, 133);
+    background-color: whitesmoke;
     display: grid;
     width: 5rem;
     height: 5rem;
@@ -92,3 +93,18 @@ button {
 [data-category="taide ja kulttuuri"] {background-color: blueviolet;}
 [data-category="tiede"] {background-color: cadetblue;}
 [data-category="urheilu"] {background-color: blue;}
+
+
+.token {
+    position: absolute;
+    right: 0.3;
+    bottom: 0.3rem;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+}
+
+.player-token {
+    background-color: whitesmoke;
+}

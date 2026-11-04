@@ -10,10 +10,17 @@ const categories = [
 const BOARD_SIZE = 18;
 const boardElement = document.querySelector("#board");
 
+const gameState = {
+    player: {
+        name: "Pelaaja",
+        position: 0,
+    }
+}
+
 const rollButton = document.querySelector("#roll-button");
 const diceElement = document.querySelector("#dice");
 
-rollButton.addEventListener("click", rollDice);
+diceElement.addEventListener("click", rollDice);
 
 createaBoard();
 function createaBoard() {
@@ -27,6 +34,8 @@ function createaBoard() {
 
         square.className = "square";
         
+        square.dataset.squareIndex = index;
+
         // ruutu sijoitetaan oikeaan kohtaan
         square.style.gridColumn = coordinate.column;
         square.style.gridRow = coordinate.row;
@@ -66,4 +75,28 @@ function createBoardCoordinates() {
 
 function rollDice() {
     console.log("Noppaa heitetty")
+
+    const result = Math.floor(Math.random() * 6) + 1;
+    diceElement.textContent = result;
+
+    movePlayer(result);
+}
+
+function movePlayer(steps) {
+    const player = gameState.player;
+    player.position = (player.position + steps) % BOARD_SIZE;
+
+    updateToken();
+}
+
+function updateToken() {
+    const currentSpace = document.querySelector(
+        `[data-space-index="${gameSate.player.position}"]`
+    );
+
+    const token = document.createElement("span")
+    token.className = "token player-token";
+    token.textContent = "😀"
+
+    currentSpace.append(token);
 }
