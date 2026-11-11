@@ -34,7 +34,7 @@ function createaBoard() {
 
         square.className = "square";
         
-        square.dataset.squareIndex = index;
+        square.dataset.spaceIndex = index;
 
         // ruutu sijoitetaan oikeaan kohtaan
         square.style.gridColumn = coordinate.column;
@@ -87,16 +87,30 @@ function movePlayer(steps) {
     player.position = (player.position + steps) % BOARD_SIZE;
 
     updateToken();
+
+    //selvitetään mihin kohtaan pelaajan nappula pysähtyi
+    const categoryPosition = getCategoryAtPosition(player.position);
+    console.log(categoryPosition)
 }
 
 function updateToken() {
+
+    // poistetaan edellinen merkki
+    document.querySelectorAll(".token").forEach((token) => {
+        token.remove();
+    });
     const currentSpace = document.querySelector(
-        `[data-space-index="${gameSate.player.position}"]`
+        `[data-space-index="${gameState.player.position}"]`
     );
 
     const token = document.createElement("span")
     token.className = "token player-token";
     token.textContent = "😀"
 
+
     currentSpace.append(token);
+}
+
+function getCategoryAtPosition(position){
+    return categories[position % categories.length];
 }
