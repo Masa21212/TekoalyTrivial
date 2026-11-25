@@ -111,3 +111,31 @@ button {
     text-shadow: 0 0 3px rgba(0, 0, 0, 0.489);
     background-color: transparent;
 }
+
+.q-panel{
+    margin-top: 1rem;
+    padding: 1.2rem;
+    border-radius: 1rem;
+    background-color: whitesmoke;
+}
+
+.answers{
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.answer-button.correct{
+    border-color:green;
+    background-color: rgb(92, 134, 92);
+}
+
+.answer-button.incorrect{
+    border-color:red;
+    background-color: rgb(255, 75, 75);
+}
+
+.answer-button.disabled{
+    opacity: 1;
+    cursor: default;
+}
