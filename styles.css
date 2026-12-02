@@ -119,11 +119,16 @@ button {
     background-color: whitesmoke;
 }
 
+.hidden{}
+
 .answers{
     display: grid;
     gap: 0.7rem;
     margin-top: 1rem;
 }
+
+.answer-button {}
+.answer-button:hover{}
 
 .answer-button.correct{
     border-color:green;
