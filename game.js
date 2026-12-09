@@ -67,7 +67,28 @@ const playerQuestionUI = {
     answers: document.querySelector("#player-answers"),
     feedback: document.querySelector("#player-feedback"),
 }
+const aiQuestionUI = {
+    panel: document.querySelector("#ai-q-panel"),
+    category: document.querySelector("#ai-q-category"),
+    text: document.querySelector("#ai-q-text"),
+    answers: document.querySelector("#ai-answers"),
+    feedback: document.querySelector("#ai-feedback"),
+}
 
+const turnName = document.querySelector("#turn-name");
+const playerCategoryCount = document.querySelector("#player-category-count");
+const playerCategories = document.querySelector("#player-categories");
+const aiCategoryCount = document.querySelector("#ai-category-count");
+const aiCategories = document.querySelector("#ai-categories");
+
+// const AI_SUCCESS_RATE = 0.6;
+
+const aiLevelSelect = document.querySelector("#ai-level");
+const AI_LEVELS = {
+    aloittelija: 0.35,
+    keskitaso: 0.6,
+    asiantuntija: 0.85
+};
 
 const BOARD_SIZE = 18;
 const boardElement = document.querySelector("#board");
@@ -76,7 +97,14 @@ const gameState = {
     player: {
         name: "Pelaaja",
         position: 0,
-    }
+    },
+
+    ai: {
+        name: "Tekoäly",
+        position: 0,
+    },
+
+    currentTurn: "player"
 }
 
 let canRollDice = true;
@@ -85,7 +113,14 @@ const diceElement = document.querySelector("#dice");
 
 diceElement.addEventListener("click", rollDice);
 
+const newGameButton = document.querySelector("#new-game-button");
+newGameButton.addEventListener("click", () => {
+    localStorage.reload();
+});
+
 createaBoard();
+updatePlayerCard();
+updateAiCard();
 function createaBoard() {
     boardElement.innerHTML = "";
     const coordinates = createBoardCoordinates();
@@ -177,12 +212,29 @@ async function movePlayer(steps) {
     } catch (error) {
         console.error(error);
         playerQuestionUI.text.textContent = "Kysymystä ei saatu ladattua.";
-        playerQuestionUI.feedback.textContent = "Heitä noppaa uudelleen.";
+        playerQuestionUI.feedback.textContent = "Heitä noppaa uudelleen tai kokeile pakallisia kysymyksiä.";
         canRollDice = true;
     }
 }
 
+
 function updateToken() {
+    document.querySelectorAll(".token").forEach((token) => {
+        token.remove();
+    });
+    addToken(gameState.player.position, "😀", "player-token");
+    addToken(gameState.ai.position, "🤖", "ai-token");
+}
+
+function addToken(position, text, className) {
+    const square = document.querySelector(`[data-space-index="${position}"]`);
+    const token = document.createElement("span");
+    token.className = "token " + className;
+    token.textContent = text;
+    square.append(token);
+}
+
+/*function updateToken() {
 
     // poistetaan edellinen merkki
     document.querySelectorAll(".token").forEach((token) => {
@@ -198,7 +250,7 @@ function updateToken() {
 
 
     currentSpace.append(token);
-}
+}*/
 
 function getCategoryAtPosition(position){
     return categories[position % categories.length];
@@ -240,10 +292,24 @@ function checkPlayerAnswer(selectedIndex, question, category) {
 
     if (isCorrect) {
         playerQuestionUI.feedback.textContent = "Oikein! 🎉 " + question.explanation;
+
+        gameState.player.collectedCategories.add(category.id);
+        updatePlayerCard();
+
+        if (hasWon(gameState.player)){
+            endGame("Pelaaja");
+            return;
+        }
+
+        canRollDice = true;
     } else {
-        buttons[selectedIndex].classList.add("in correct");
-        const correctAnswerText = question.answer[question.correctAnswer];
+        buttons[selectedIndex].classList.add("incorrect");
+        const correctAnswerText = question.answers[question.correctAnswer];
         playerQuestionUI.feedback.textContent = "Väärin! Oikea vastaus on: " + correctAnswerText + ".";
+
+        gameState.currentTurn = "ai";
+        updateTurnUI();
+        setTimeout(playAiTurn, 2500);
     }
 
     canRollDice = true;
@@ -277,4 +343,163 @@ async function fetchQuestion(category) {
   const data = await response.json();
     // palautetaan question, answers, correctAnswer ja explanation
   return data.questions[0];
+}
+
+function updateCategoryCard(participant, countElement, categoriesElement) {
+    categoriesElement.innerHTML = "";
+    countElement.textContent = participant.collectedCategories.size + " / " + categories.length;
+
+    categories.forEach((category) => {
+        const chip = document.createElement("span");
+        chip.className = "category-chip";
+        chip.dataset.category = category.id;
+        chip.textContent = category.name;
+
+        if (participant.collectedCategories.has(category.id)) {
+            chip.classList.add("collected");
+        }
+
+        categoriesElement.append(chip);
+    });
+}
+
+function updatePlayerCard() {
+    updateCategoryCard(gameState.player, playerCategoryCount, playerCategories);
+}
+
+function updateAiCard() {
+    updateCategoryCard(gameState.ai, aiCategoryCount, aiCategories);
+}
+
+// UUSI APUFUNKTIOT
+
+// kuka vuorossa + lukitsee nopan AI vuorolla
+function updateTurnUI() {
+    if (gameState.currentTurn === "player") {
+        turnName.textContent = "Pelaaja";
+        rollButton.disabled = false;
+    } else {
+        turnName.textContent = "Tekoäly";
+        rollButton.disabled = true;
+    }
+}
+
+// piilottaa molemmat kysymyskortit
+function hideQuestionPanels() {
+    playerQuestionUI.panel.classList.add("hidden");
+    aiQuestionUI.panel.classList.add("hidden");
+}
+
+// onko 6 aihealuetta koossa
+function hasWon(participant) {
+    return participant.collectedCategories.size === categories.length;
+}
+
+// lukitsee nopan --> ilmoittaa voittajan
+function endGame(winnerName) {
+    canRollDice = false;
+    rollButton.disabled = true;
+    gameState.currentTurn = "gameOver";
+    turnName.textContent = winnerName + " voitti!";
+    alert(winnerName + " voitti pelin!");
+}
+
+// vuoro pelaajalle
+function giveTurnToPlayer() {
+    gameState.currentTurn = "player";
+    updateTurnUI();
+    canRollDice = true;
+}
+
+function wait(milliseconds) {
+    return new Promise((resolve) => {
+        setTimeout(resolve, milliseconds);
+    });
+}async function playAiTurn() {
+    hideQuestionPanels();
+
+    const result = Math.floor(Math.random() * 6) + 1;
+    diceElement.textContent = result;
+
+    await wait(1000);
+    moveAi(result);
+}
+
+async function moveAi(steps) {
+    const ai = gameState.ai;
+    ai.position = (ai.position + steps) % BOARD_SIZE;
+
+    updateToken();
+
+    const category = getCategoryAtPosition(ai.position);
+
+    aiQuestionUI.panel.classList.remove("hidden");
+    aiQuestionUI.category.textContent = category.name;
+    aiQuestionUI.text.textContent = "Tekoäly hakee kysymystä...";
+    aiQuestionUI.answers.innerHTML = "";
+    aiQuestionUI.feedback.textContent = "";
+
+    try {
+        const question = await fetchQuestion(category.id);
+        showAiQuestion(question);
+        await wait(3000);
+        answerAiQuestion(question, category);
+    } catch (error) {
+        console.error(error);
+        aiQuestionUI.text.textContent = "Kysymystä ei saatu ladattua.";
+        giveTurnToPlayer();
+    }
+}
+
+function showAiQuestion(question) {
+    aiQuestionUI.text.textContent = question.question;
+    aiQuestionUI.feedback.textContent = "Tekoäly miettii...";
+
+    question.answers.forEach((answer) => {
+        const button = document.createElement("button");
+        button.className = "answer-button";
+        button.textContent = answer;
+        button.disabled = true;
+        aiQuestionUI.answers.append(button);
+    });
+}
+
+async function answerAiQuestion(question, category) {
+    // const aiWasCorrect = Math.random() < AI_SUCCESS_RATE;
+
+    const successRate = AI_LEVELS[aiLevelSelect.value];
+    const aiWasCorrect = Math.random() < successRate;
+
+    const buttons = aiQuestionUI.answers.querySelectorAll(".answer-button");
+
+    buttons[question.correctAnswer].classList.add("correct");
+
+    if (aiWasCorrect) {
+        aiQuestionUI.feedback.textContent = "Tekoäly vastasi oikein ja jatkaa!";
+        gameState.ai.collectedCategories.add(category.id);
+        updateAiCard();
+
+        if (hasWon(gameState.ai)) {
+            endGame("Tekoäly");
+            return;
+        }
+
+        await wait(2500);
+        playAiTurn();
+    } else {
+        const successRate = AI_LEVELS[aiLevelSelect.value];
+        const aiWasCorrect = Math.random() < successRate;
+        aiQuestionUI.feedback.textContent = "Tekoäly vastasi väärin. Vuoro siirtyy pelaajalle.";
+        await wait(2500);
+        hideQuestionPanels();
+        giveTurnToPlayer();
+    }
+}
+
+function chooseWrongAnswer(question) {
+    let index = Math.floor(Math.random() * question.answers.length);
+    while (index === question.correctAnswer) {
+        index = Math.floor(Math.random() * question.answers.length);
+    }
+    return index;
 }

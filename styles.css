@@ -46,7 +46,7 @@ img {
 }
 
 button {
-    background-color: rgb(182, 215, 133);
+    background-color: whitesmoke;
     color: green;
     font-size: 0.8rem;
     font-family: permanent marker;
@@ -82,6 +82,15 @@ button {
     
 }
 
+/*article {
+    background-color: whitesmoke;
+    color: green;
+    font-size: 0.8rem;
+    font-family: permanent marker;
+    border-radius: 1rem;
+    border: 2px solid whitesmoke;
+    padding: 0.5rem;
+}*/
 .square {
     position: relative;
     display: grid;
@@ -112,6 +121,11 @@ button {
     background-color: transparent;
 }
 
+.ai-token {
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.489);
+    background-color: transparent;
+}
+
 .q-panel{
     margin-top: 1rem;
     padding: 1.2rem;
@@ -127,8 +141,18 @@ button {
     margin-top: 1rem;
 }
 
-.answer-button {}
-.answer-button:hover{}
+.answer-button {
+    padding: 0.8rem;
+    background-color: rgb(177, 216, 118);
+    color: green;
+    border: 2px solid green;
+    border-radius: 0.7rem;
+    cursor: pointer;
+}
+
+.answer-button:hover {
+    background-color: rgb(144, 184, 85);
+}
 
 .answer-button.correct{
     border-color:green;

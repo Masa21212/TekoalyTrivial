@@ -27,9 +27,11 @@
         <article class="player-card">
         <h2> Pelaaja </h2>
         <img src="Hahmo1.svg" alt="pelaajan kuva">
-        <p> Kerätyt aihealueet: 0 / 6 </p>
+        <p> Kerätyt aihealueet: 
+            <strong id="player-category-count"> 0 / 6 </strong>
+        </p>
         <div id="player-categories" class="q-panel"> Aihealue osiot </div>
-        <section id="player-q-panel" class="q-panel">
+        <section id="player-q-panel" class="q-panel hidden">
             <p id="player-q-category"> Aihealue </p>
             <h2 id="player-q-text"> Kysymys </h2>
             <div id="player-answers" class="answers"></div>
@@ -40,18 +42,35 @@
     <!-- pelilauta -->
      <section class="turn-panel">
         <p> Vuorossa </p>
-        <h2> Pelaaja </h2>
+        <h2 id="turn-name"> Pelaaja </h2>
         
         <div id="dice" class="dice"> 4 </div>
         <div id="board" class="board"></div>
+        <br>
+        <button id="new-game-button"> Uusi peli </button>
      </section>
 
     <article class="player-card">
         <h2> Tekoäly </h2>
+         <select id="ai-level">
+                <option value="aloittelija">Aloittelija</option>
+                <option value="keskitaso" selected>Keskitaso</option>
+                <option value="asiantuntija">Asiantuntija</option>
+            </select>
+            <br>
+        
+        <br>    
         <img src="Tekoäly.svg" alt="tekoälyn kuva">
-        <p> Kerätyt aihealueet: 0 / 6 </p>
-        <div> Aihealueet </div>
-        <section> Kysymys: </section>
+        <p> Kerätyt aihealueet: 
+            <strong id="ai-category-count"> 0 / 6 </strong>
+        </p>
+        <div id="ai-categories" class="q-panel"> Aihealue osiot </div>
+        <section id="ai-q-panel" class="q-panel">
+            <p id="ai-q-category"> Aihealue </p>
+            <h2 id="ai-q-text"> Kysymys </h2>
+            <div id="ai-answers" class="answers"></div>
+            <p id="ai-feedback"></p>
+        </section>
     </article>
 
     </selection>
